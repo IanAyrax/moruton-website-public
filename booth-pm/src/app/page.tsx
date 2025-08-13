@@ -1,5 +1,6 @@
 import Header from "components/Header";
 import Hero from "components/Hero";
+import About from "components/About";
 import Features from "components/Features";
 import Section from "components/Section";
 import Footer from "components/Footer";
@@ -21,6 +22,7 @@ export default function Page() {
         <div className="flex flex-col min-h-screen bg-white">
         <main>
           <Hero />
+          <About />
           <Features />
           <Section
             leftHalf={

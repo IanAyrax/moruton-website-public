@@ -1,0 +1,38 @@
+.about {
+    color: #E45250;
+    display: flex;
+    
+    align-items: center;
+    justify-content: center;
+    padding: 165px;
+}
+
+.aboutBox {
+    background-color: #FFF0FC;
+    border-color: #FFF0FC;
+    border-radius: 2.5rem;
+    padding-top: 50px;
+    padding-bottom: 50px;
+    padding-right: 200px;
+    padding-left: 50px;
+
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+
+.aboutTitle {
+    font-size: 2.25rem;
+    font-weight: bold;
+}
+
+.aboutText {
+    font-size: 1.25rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+
+.aboutLogo {
+    margin-left : -150px;
+}
