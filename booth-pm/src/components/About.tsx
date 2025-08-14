@@ -16,8 +16,8 @@ const About: React.FC = () => {
         <div className={styles.aboutBox}>
             <div className={styles.aboutTitle}>モルラボのアバターギミック</div>
             <div className={styles.aboutText}>
-                <p>VRCのアバターギミックが主です</p>
-                <p>コンセプトは 「NewUserでも3ステップで導入出来る！」となっております。</p>
+                <p>VRCのアバターギミックが主です。</p>
+                <p>コンセプトは「NewUserでも3ステップで導入出来る！」となっております。</p>
                 <p>全ギミックModular Avatar対応 アバターに入れるだけで導入完了です。</p>
             </div>  
         </div>

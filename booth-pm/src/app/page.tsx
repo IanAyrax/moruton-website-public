@@ -1,6 +1,8 @@
 import Header from "components/Header";
 import Hero from "components/Hero";
 import About from "components/About";
+import Services from "components/Services";
+
 import Features from "components/Features";
 import Section from "components/Section";
 import Footer from "components/Footer";
@@ -23,6 +25,7 @@ export default function Page() {
         <main>
           <Hero />
           <About />
+          <Services />
           <Features />
           <Section
             leftHalf={
