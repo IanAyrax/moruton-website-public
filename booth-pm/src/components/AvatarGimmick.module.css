@@ -1,0 +1,73 @@
+.avatarGimmick{
+    color: #E45250;
+    padding-top: 50px;
+    padding-bottom: 70px;
+
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+}
+
+.contentHeader{
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-right: 165px;
+    padding-left: 165px;
+}
+
+.contentHeaderTitle{
+    font-weight: bold;
+    font-size: 2.5rem;
+}
+
+.contentHeaderButton{
+    background-color: #E45250;
+    color: white;
+    padding: 10px;
+    border-radius: 1rem;
+}
+
+.contentBox{
+    background-color: #FFF0FC;
+    border-color: #FFF0FC;
+    
+    padding-top: 50px;
+    padding-right: 50px;
+    padding-left: 50px;
+
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+}
+
+.contentBoxImages{
+    display: flex;
+    gap: 2rem;
+
+    overflow-x: auto;
+    scroll-behavior: smooth;
+    max-width: 100%;
+}
+
+.contentBoxImages::-webkit-scrollbar {
+  display: none;           /* optional: hide scrollbar */
+}
+
+.contentBoxImage{
+    width: 350px;
+    height: 350px;
+
+    object-fit: cover;       /* makes images same size */
+    border-radius: 0.5rem;
+    flex-shrink: 0;  
+}
+
+.contentFooter{
+    padding-bottom: 2rem;
+
+    display: flex;
+    justify-content: right;
+    
+}
+
