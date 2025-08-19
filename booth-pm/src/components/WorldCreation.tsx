@@ -29,12 +29,61 @@ const WorldCreation: React.FC = () => {
         
         <div className={styles.contentBox}>
             <div className={styles.contentBoxImages} id="worldCreationImageList">
-                <img src={datas[0]} alt="item1" className={styles.contentBoxImage} />
-                <img src={datas[1]} alt="item2" className={styles.contentBoxImage} />
-                <img src={datas[2]} alt="item3" className={styles.contentBoxImage} />
-                <img src={datas[0]} alt="item4" className={styles.contentBoxImage} />
-                <img src={datas[1]} alt="item5" className={styles.contentBoxImage} />
-                <img src={datas[2]} alt="item6" className={styles.contentBoxImage} />
+                <div className={styles.contentBoxCard}>
+                  <img src={datas[0]} alt="item1" className={styles.contentBoxImage} />
+                  <div className={styles.contentBoxCardText}>
+                    <div className={styles.contentBoxCardTitle}>
+                      Cozy Workspace
+                    </div>
+                    <div className={styles.contentBoxCardContent}>
+                      「居心地の良い作業場所」 誰かを待つ間の作業場所や待ち合わせ場所に使ってください。
+                    </div>
+                  </div>
+                </div>
+                <div className={styles.contentBoxCard}>
+                  <img src={datas[1]} alt="item1" className={styles.contentBoxImage} />
+                  <div className={styles.contentBoxCardText}>
+                    <div className={styles.contentBoxCardTitle}>
+                      VRCくりえいてぃ部室
+                    </div>
+                    <div className={styles.contentBoxCardContent}>
+                      クリエイター向けのグループインスタンス。画面共有機能やアバター展示機能があります。
+                    </div>
+                  </div>
+                </div>
+                <div className={styles.contentBoxCard}>
+                  <img src={datas[2]} alt="item1" className={styles.contentBoxImage} />
+                  <div className={styles.contentBoxCardText}>
+                    <div className={styles.contentBoxCardTitle}>
+                      よふかしと海-Midnight＆sea-
+                    </div>
+                    <div className={styles.contentBoxCardContent}>
+                      初のフルスクラッチワールド
+                    </div>
+                  </div>
+                </div>
+                <div className={styles.contentBoxCard}>
+                  <img src={datas[0]} alt="item1" className={styles.contentBoxImage} />
+                  <div className={styles.contentBoxCardText}>
+                    <div className={styles.contentBoxCardTitle}>
+                      Cozy Workspace
+                    </div>
+                    <div className={styles.contentBoxCardContent}>
+                      「居心地の良い作業場所」 誰かを待つ間の作業場所や待ち合わせ場所に使ってください。
+                    </div>
+                  </div>
+                </div>
+                <div className={styles.contentBoxCard}>
+                  <img src={datas[0]} alt="item1" className={styles.contentBoxImage} />
+                  <div className={styles.contentBoxCardText}>
+                    <div className={styles.contentBoxCardTitle}>
+                      Cozy Workspace
+                    </div>
+                    <div className={styles.contentBoxCardContent}>
+                      「居心地の良い作業場所」 誰かを待つ間の作業場所や待ち合わせ場所に使ってください。
+                    </div>
+                  </div>
+                </div>  
             </div>    
 
             <div className={styles.contentFooter}>

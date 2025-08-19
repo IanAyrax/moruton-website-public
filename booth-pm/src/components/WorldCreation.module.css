@@ -12,20 +12,24 @@
     display: flex;
     align-items: center;
     justify-content: space-between;
-    padding-right: 165px;
-    padding-left: 165px;
+    padding-right: 100px;
+    padding-left: 100px;
 }
 
 .contentHeaderTitle{
     font-weight: bold;
-    font-size: 2.5rem;
+    font-size: 3rem;
 }
 
 .contentHeaderButton{
     background-color: #E45250;
     color: white;
     padding: 10px;
+    padding-left: 20px;
+    padding-right: 20px;
+
     border-radius: 1rem;
+    font-size: 1.5rem;
 }
 
 .contentBox{
@@ -51,7 +55,18 @@
 }
 
 .contentBoxImages::-webkit-scrollbar {
-  display: none;           /* optional: hide scrollbar */
+    display: none;           /* optional: hide scrollbar */
+}
+
+.contentBoxCard{
+    border-radius: 1rem;
+    overflow: hidden;
+
+    background-color: white;
+    height: 500px;
+    width: 350px;
+
+    flex-shrink: 0;
 }
 
 .contentBoxImage{
@@ -61,6 +76,24 @@
     object-fit: cover;       /* makes images same size */
     border-radius: 0.5rem;
     flex-shrink: 0;  
+}
+
+.contentBoxCardText{
+    padding: 20px;
+
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+}
+
+.contentBoxCardTitle{
+    font-size: 1.2rem;
+    font-weight: bold;
+    color: #E45250;
+}
+
+.contentBoxCardContent{
+    color: #E45250;
 }
 
 .contentFooter{
