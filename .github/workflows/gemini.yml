@@ -1,0 +1,99 @@
+name: Gemini PR アシスタント
+
+on:
+  issue_comment:
+    types: [created]
+  pull_request_review_comment:
+    types: [created]
+  issues:
+    types: [opened]
+  pull_request_review:
+    types: [submitted]
+
+jobs:
+  gemini-pr-assistant:
+    if: |
+      (github.event_name == 'issue_comment' && contains(github.event.comment.body, '@gemini')) ||
+      (github.event_name == 'pull_request_review_comment' && contains(github.event.comment.body, '@gemini')) ||
+      (github.event_name == 'pull_request_review' && contains(github.event.review.body, '@gemini')) ||
+      (github.event_name == 'issues' && contains(github.event.issue.body, '@gemini'))
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read # リポジトリの読み取り権限を追加
+      pull-requests: write
+      issues: write
+    steps:
+      - name: リポジトリをチェックアウト
+        uses: actions/checkout@v4
+
+      - name: プロンプトと返信情報を抽出
+        id: get_context
+        run: |
+          if [[ "${{ github.event_name }}" == "issue_comment" || "${{ github.event_name }}" == "issues" ]]; then
+            ISSUE_NUMBER="${{ github.event.issue.number }}"
+            REPLY_COMMAND="gh issue comment ${ISSUE_NUMBER}"
+            if [[ "${{ github.event_name }}" == "issues" ]]; then
+              BODY="${{ github.event.issue.body }}"
+            else
+              BODY="${{ github.event.comment.body }}"
+            fi
+          else # PR events
+            PR_NUMBER="${{ github.event.pull_request.number }}"
+            REPLY_COMMAND="gh pr comment ${PR_NUMBER}"
+            if [[ "${{ github.event_name }}" == "pull_request_review" ]]; then
+              BODY="${{ github.event.review.body }}"
+            else
+              BODY="${{ github.event.comment.body }}"
+            fi
+          fi
+          
+          PROMPT=$(echo "$BODY" | sed 's/@gemini//g')
+
+          echo "prompt<<EOF" >> "$GITHUB_OUTPUT"
+          echo "$PROMPT" >> "$GITHUB_OUTPUT"
+          echo "EOF" >> "$GITHUB_OUTPUT"
+          
+          echo "reply_command=${REPLY_COMMAND}" >> "$GITHUB_OUTPUT"
+
+      - name: Gemini APIで応答を生成
+        id: gemini_response
+        run: |
+          FULL_PROMPT="
+          あなたはGitHub上の有能なAIアシスタントです。以下のユーザーからの依頼に、日本語のMarkdown形式で応答してください。
+          ---
+          ${{ steps.get_context.outputs.prompt }}
+          "
+
+          JSON_PAYLOAD=$(jq -n --arg prompt "$FULL_PROMPT" '{
+            "contents": [{"parts": [{"text": $prompt}]}],
+            "generationConfig": {
+              "temperature": 0.5,
+              "topP": 1,
+              "maxOutputTokens": 4096
+            }
+          }')
+
+          API_RESPONSE=$(curl -s -H "Content-Type: application/json" \
+            -d "$JSON_PAYLOAD" \
+            "https://generativelanguage.googleapis.com/v1beta/models/gemini-1.5-flash-latest:generateContent?key=${{ secrets.GEMINI_API_KEY }}")
+
+          RESPONSE_BODY=$(echo "$API_RESPONSE" | jq -r '.candidates[0].content.parts[0].text // "(応答を生成できませんでした。APIからの応答を確認してください)"')
+          
+          echo "response<<EOF" >> "$GITHUB_OUTPUT"
+          echo "$RESPONSE_BODY" >> "$GITHUB_OUTPUT"
+          echo "EOF" >> "$GITHUB_OUTPUT"
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+
+      - name: コメントを投稿
+        run: |
+          # Create a temporary file for the response body
+          response_file=$(mktemp)
+          echo "${{ steps.gemini_response.outputs.response }}" > "$response_file"
+
+          ${{ steps.get_context.outputs.reply_command }} --body-file "$response_file"
+          
+          # Clean up the temporary file
+          rm "$response_file"
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
