@@ -4,6 +4,8 @@ import About from "components/About";
 import Services from "components/Services";
 import AvatarGimmick from "components/AvatarGimmick";
 import WorldCreation from "components/WorldCreation";
+import ContactUs from "components/ContactUs";
+import LinkFooter from "components/LinkFooter";
 
 import Features from "components/Features";
 import Section from "components/Section";
@@ -30,7 +32,9 @@ export default function Page() {
           <Services />
           <AvatarGimmick />
           <WorldCreation />
+          <ContactUs />
         </main>
+        {/* <LinkFooter/> */}
         <Footer />
         </div>
       </div>

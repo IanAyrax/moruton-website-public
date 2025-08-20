@@ -1,0 +1,34 @@
+.contactUs{
+    color: #E45250;
+    padding-top: 50px;
+    padding-bottom: 50px;
+}
+
+.contactUsBox{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1rem;
+
+    background-color: #FFF5FE;
+    border-color: #FFF0FC;
+
+    padding-top: 50px;
+    padding-bottom: 50px;
+}
+
+.contactUsTitle{
+    font-weight: bold;
+    font-size: 2rem;
+}
+
+.contactUsText{
+    
+}
+
+.contactUsButton{
+    border-radius: 1rem;
+    background-color: #E45250;
+    color: white;
+    padding: 20px;
+}

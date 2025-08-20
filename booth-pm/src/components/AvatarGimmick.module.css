@@ -59,8 +59,8 @@
 }
 
 .contentBoxImage{
-    width: 450px;
-    height: 450px;
+    width: 350px;
+    height: 350px;
 
     object-fit: cover;       /* makes images same size */
     border-radius: 0.5rem;

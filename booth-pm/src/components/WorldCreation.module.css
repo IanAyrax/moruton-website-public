@@ -63,15 +63,15 @@
     overflow: hidden;
 
     background-color: white;
-    height: 500px;
-    width: 350px;
+    height: 450px;
+    width: 300px;
 
     flex-shrink: 0;
 }
 
 .contentBoxImage{
-    width: 350px;
-    height: 350px;
+    width: 300px;
+    height: 300px;
 
     object-fit: cover;       /* makes images same size */
     border-radius: 0.5rem;

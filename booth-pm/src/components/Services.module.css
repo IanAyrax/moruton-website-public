@@ -1,7 +1,7 @@
 .services{
     color: #E45250;
     padding: 100px;
-    padding-top: 10px;
+    padding-top: 0px;
 }
 
 .servicesTitle{
@@ -32,7 +32,9 @@
     border-color: #FFF0FC;
 
     text-align: center; 
-    padding: 30px;
+    padding: 20px;
+    width: 600px;
+    height: 150px;
 
     gap: 1rem;
     border-radius: 1rem;
