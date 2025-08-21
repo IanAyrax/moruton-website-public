@@ -1,3 +1,65 @@
 .linkFooter{
-    padding: 100px;
+    padding: 50px;
+    padding-bottom: 20px;
+    color: black;
+
+    display: flex;
+    flex-direction: column;
+    gap: 2.5rem;
+
+    width: 100%;
+}
+
+.linkFooterContent{
+    display: flex;
+    justify-content: center; 
+    align-items: flex-start;
+    gap: 20rem;
+}
+
+.linkFooterIntro{
+    display: flex;
+    flex-direction: column;
+    max-width: 7.5%;
+    gap: 0.5rem;
+}
+
+.linkFooterLink{
+    display: flex;
+    flex-direction: column;
+    max-width: 7.5%;
+    gap: 0.5rem;
+}
+
+.linkFooterSNS{
+    display: flex;
+    flex-direction: column;
+    max-width: 7.5%;
+    gap: 0.5rem;
+}
+
+.linkFooterIntroTitle{
+    font-weight: bold;
+    font-size: 1.5rem;
+    width: max-content;
+    gap: 0.5rem;
+}
+
+.linkFooterIntroText{
+    width: calc(40vh);   
+}
+
+.linkFooterFooter{
+    display: flex;
+    flex-direction: column;
+
+    justify-items: center;
+    align-items: center;
+    gap: 1.5rem;
+}
+
+.verticalLine{
+    height: 2px;                /* thickness */
+    width: 50%;             /* length */
+    background-color: black;
 }

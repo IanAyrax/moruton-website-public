@@ -34,8 +34,8 @@ export default function Page() {
           <WorldCreation />
           <ContactUs />
         </main>
-        {/* <LinkFooter/> */}
-        <Footer />
+        <LinkFooter/>
+        {/* <Footer /> */}
         </div>
       </div>
       //{/* </LoadingScreen> */}
