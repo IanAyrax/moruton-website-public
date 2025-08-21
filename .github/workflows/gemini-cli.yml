@@ -1,0 +1,94 @@
+name: Gemini 自動レビュー
+
+on:
+  pull_request:
+    types: [opened, synchronize]
+
+jobs:
+  auto-review:
+    runs-on: ubuntu-latest
+    concurrency:
+      group: gemini-auto-review-pr-${{ github.event.pull_request.number }}
+      cancel-in-progress: true
+    permissions:
+      contents: read
+      pull-requests: write
+
+    steps:
+      - name: リポジトリをチェックアウト
+        uses: actions/checkout@v4
+
+      - name: 変更差分を取得
+        id: get_diff
+        run: |
+          DIFF=$(gh pr diff ${{ github.event.pull_request.number }} --repo ${{ github.repository }})
+          if [ -z "$DIFF" ]; then
+            echo "変更差分がありませんでした。"
+            echo "diff=" >> $GITHUB_OUTPUT
+          else
+            # 差分が大きすぎる場合、APIの制限を考慮して切り詰める
+            TRUNCATED_DIFF=$(echo "$DIFF" | head -c 25000)
+            echo "diff<<EOF" >> $GITHUB_OUTPUT
+            echo "$TRUNCATED_DIFF" >> $GITHUB_OUTPUT
+            echo "EOF" >> $GITHUB_OUTPUT
+          fi
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Gemini APIでレビューを生成
+        if: steps.get_diff.outputs.diff != ''
+        id: gemini_review
+        run: |
+          PROMPT="
+          あなたはプロのソフトウェアエンジニアです。以下のコード変更（diff）について、包括的なレビューを実施してください。
+
+          レビューのポイント:
+          - **コード品質:** ベストプラクティスに沿っているか？
+          - **潜在的なバグ:** エッジケースやロジックの誤りはないか？
+          - **パフォーマンス:** 処理速度やリソース消費に問題はないか？
+          - **セキュリティ:** 脆弱性に繋がる可能性はないか？
+          - **テスト:** テストカバレッジは十分か？
+          - **ドキュメント:** コードの変更に伴い、ドキュメントの更新は必要か？
+          - **UdonSharp/VRChat:** UdonSharpおよびVRChatの固有パターンは守られているか？
+          - **Unity互換性:** Unity 2022.3.22f1との互換性はあるか？
+
+          フィードバックは具体的かつ建設的に、改善案を提示してください。
+          回答は日本語のMarkdown形式で記述してください。
+
+          --- DIFF ---
+          ${{ steps.get_diff.outputs.diff }}
+          "
+
+          JSON_PAYLOAD=$(jq -n --arg prompt "$PROMPT" \
+            --argjson temp 0.4 \
+            --argjson top_k 32 \
+            --argjson top_p 1 \
+            --argjson max_tokens 4096 \
+            '{
+              "contents": [{"parts": [{"text": $prompt}]}],
+              "generationConfig": {
+                "temperature": $temp,
+                "topK": $top_k,
+                "topP": $top_p,
+                "maxOutputTokens": $max_tokens
+              }
+            }')
+
+          API_RESPONSE=$(curl -s -H "Content-Type: application/json" \
+            -d "$JSON_PAYLOAD" \
+            "https://generativelanguage.googleapis.com/v1beta/models/gemini-1.5-flash-latest:generateContent?key=${{ secrets.GEMINI_API_KEY }}")
+
+          REVIEW_COMMENT=$(echo "$API_RESPONSE" | jq -r \'.candidates[0].content.parts[0].text // "レビューコメントを生成できませんでした。" \')
+
+          echo "review<<EOF" >> $GITHUB_OUTPUT
+          echo "$REVIEW_COMMENT" >> $GITHUB_OUTPUT
+          echo "EOF" >> $GITHUB_OUTPUT
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+
+      - name: Pull Requestにレビューコメントを投稿
+        if: steps.gemini_review.outputs.review != ''
+        run: |
+          gh pr comment ${{ github.event.pull_request.number }} --body "${{ steps.gemini_review.outputs.review }}" --repo ${{ github.repository }}
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
