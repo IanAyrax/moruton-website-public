@@ -1,0 +1,13 @@
+
+{
+    "world1" : {
+        "title" : "Title1",
+        "link" : "/assets/avatar_gimmick/1.jpg",
+        "description" : ""
+    },
+    "world2" : {
+        "title" : "Title2",
+        "link" : "/assets/avatar_gimmick/2.jpg",
+        "description" : ""
+    }
+}

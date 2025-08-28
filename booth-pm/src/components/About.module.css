@@ -13,12 +13,14 @@
     border-radius: 2.5rem;
     padding-top: 50px;
     padding-bottom: 50px;
-    padding-right: 170px;
+    padding-right: 30px;
     padding-left: 50px;
 
     display: flex;
     flex-direction: column;
     gap: 3rem;
+
+    width: 1300px;
 }
 
 .aboutTitle {
@@ -34,5 +36,48 @@
 }
 
 .aboutLogo {
-    margin-left : -150px;
+    transform: translate(-30%, 0%);
+
+    width : 400px; 
+    height : 400px;
+}
+
+@media (max-width: 768px) {
+    .about {
+        padding-left: 50px;
+        padding-right: 50px;
+        
+        /* display: flex;
+        flex-direction: column-reverse;
+
+        justify-items: center;
+        align-items: center; */
+    }
+
+    .aboutBox {
+        width: 100%;
+        max-width: 95vw;
+
+        padding-right: 30px;
+
+        position: absolute;  /* sits on top of image */
+        z-index: 1;
+    }
+
+    .aboutTitle{
+        font-size: 1.6rem;
+    }
+
+    .aboutText{
+        font-size: 1rem;
+    }
+
+    .aboutLogo {
+        z-index: 2;
+        margin-left: 0px;
+        width : 200px; 
+        height : 200px;
+
+        transform: translate(110%, -50%);
+    }
 }

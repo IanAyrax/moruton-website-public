@@ -21,6 +21,7 @@ const WorldCreation: React.FC = () => {
   return (
     <section
       className={styles.worldCreation}
+      id="world"
     >
         <div className={styles.contentHeader}>
             <div className={styles.contentHeaderTitle}>モルラボのワールド</div>

@@ -35,16 +35,13 @@ const Hero: React.FC = () => {
         </Link>
       </div> */}
       <div className={styles.heroContent}>
-        <Image src={logo} alt="Logo" width={350} height={350} />
+        <Image src={logo} alt="Logo" className={styles.heroMorutonLogo} />
         <div className={styles.contentStyleText}>
           <div className={styles.contentStyleTextMoruton}>MORUTON</div>
           <div className={styles.contentStyleTextLaboratory}>LABORATORY</div>
           <div className={styles.contentStyleTextMotto}>「 ギミックを誰でも簡単導入 」</div>
+        </div> 
       </div>
-        
-        
-      </div>
-
     </section>
   );
 };

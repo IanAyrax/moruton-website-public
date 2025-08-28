@@ -98,7 +98,7 @@
   gap: 0.5rem;
 }
 
-.language {
+/* .language {
   position: right;
   font-size: 1.5rem;
   font-weight: bold;
@@ -110,7 +110,7 @@
   border: 5px solid #E45250;
   padding: 10px 20px;
   border-radius: 12px;
-}
+} */
 
 /* Hamburger */
 .hamburger {
@@ -156,11 +156,21 @@
 
 /* Responsive behavior */
 @media (max-width: 768px) {
+  .navbar {
+    width: 100%;
+    max-width: 95vw; /* prevent overflow */
+    box-sizing: border-box;
+  }
+  
   .centerNav {
     display: none;
   }
 
   .hamburger {
     display: block;
+  }
+
+  .language {
+    display: none;
   }
 }

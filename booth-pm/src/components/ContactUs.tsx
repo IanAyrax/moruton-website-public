@@ -12,6 +12,7 @@ const ContactUs: React.FC = () => {
   return (
     <section
       className={styles.contactUs}
+      id="contactus"
     >
       <div className={styles.contactUsBox}>
         <div className={styles.contactUsTitle}>

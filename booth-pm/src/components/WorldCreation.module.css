@@ -104,3 +104,17 @@
     
 }
 
+@media (max-width: 768px) {
+    .contentHeader{
+        padding-left: 50px;
+        padding-right: 50px;
+    }
+
+    .contentHeaderTitle{
+        font-size: 2rem;
+    }
+
+    .contentHeaderButton{
+        font-size: 1rem;
+    }
+}

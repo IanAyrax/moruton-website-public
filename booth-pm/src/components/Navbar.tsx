@@ -14,6 +14,8 @@ export default function Navbar() {
   const [scrollUp, setScrollUp] = useState(true);
   const [lastScrollY, setLastScrollY] = useState(0);
 
+  const [activeLang, setActiveLang] = useState("JP");
+
   useEffect(() => {
     const handleScroll = () => {
       const currentY = window.scrollY;
@@ -42,19 +44,24 @@ export default function Navbar() {
         <nav className={styles.centerNav}>
           <div className={styles.centerNavSection}>
             <FaCog title="Settings" />
-            <Link href="/gimmick">ツール＆ギミック</Link>
+            <Link href="#avatar" scroll={true}>ツール＆ギミック</Link>
           </div>
           <div className={styles.centerNavSection}>
             <FaGlobe title="Language" />
-            <Link href="/world">ワールドギミック</Link>
+            <Link href="#world" scroll={true}>ワールドギミック</Link>
           </div>
           <div className={styles.centerNavSection}>
             <FaEnvelope title="Messages" />
-            <Link href="/contactus">お問い合わせ</Link>
+            <Link href="#contactus" scroll={true}>お問い合わせ</Link>
           </div>
         </nav>
 
-        <LagguageToggle/>
+        <div className={styles.language}>
+          <LagguageToggle 
+            activeLang={activeLang}
+            setActiveLang={setActiveLang}/>
+        </div>
+        
         {/* <div className={styles.language}>
           <Link href="/">EN</Link>
           <Link href="/">JP</Link>
@@ -70,10 +77,26 @@ export default function Navbar() {
       </div>
 
       <div className={`${styles.mobileMenu} ${menuOpen ? styles.showMenu : ''}`}>
-        <Link href="/shop" onClick={() => setMenuOpen(false)}>Shop Coffee</Link>
-        <Link href="/blog" onClick={() => setMenuOpen(false)}>The Blog</Link>
-        <Link href="/why-decaf" onClick={() => setMenuOpen(false)}>Why Decaf</Link>
-        <Link href="/faqs" onClick={() => setMenuOpen(false)}>FAQs</Link>
+        <div className={styles.centerNavSection}>
+          <FaCog title="Settings" color='black'/>
+          <Link href="#avatar" scroll={true}>ツール＆ギミック</Link>
+        </div>
+        
+        <div className={styles.centerNavSection}>
+          <FaGlobe title="Language" color='black'/>
+          <Link href="#world" scroll={true}>ワールドギミック</Link>
+        </div>
+        
+        <div className={styles.centerNavSection}>
+          <FaEnvelope title="Messages" color='black'/>
+          <Link href="#contactus" scroll={true}>お問い合わせ</Link>
+        </div>
+        
+        <div style={{"padding-top" : "20%"}}>
+          <LagguageToggle 
+            activeLang={activeLang}
+            setActiveLang={setActiveLang}/>
+        </div>  
       </div>
     </header>
   );

@@ -21,7 +21,7 @@ const About: React.FC = () => {
                 <p>全ギミックModular Avatar対応 アバターに入れるだけで導入完了です。</p>
             </div>  
         </div>
-        <Image src={logo} alt="Logo" width={450} height={450} className={styles.aboutLogo} />
+        <Image src={logo} alt="Logo"  className={styles.aboutLogo} />
     </section>
   );
 };

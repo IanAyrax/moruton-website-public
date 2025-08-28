@@ -21,6 +21,7 @@ const AvatarGimmick: React.FC = () => {
   return (
     <section
       className={styles.avatarGimmick}
+      id="avatar"
     >
         <div className={styles.contentHeader}>
             <div className={styles.contentHeaderTitle}>モルラボのアバターギミック</div>

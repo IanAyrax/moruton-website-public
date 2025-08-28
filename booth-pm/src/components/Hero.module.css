@@ -23,6 +23,10 @@
   background: rgba(0, 0, 0, 0.4); /* dark overlay */
 }
 
+.heroMorutonLogo{
+  width: /*350px*/20rem;
+  height: /*350px*/20rem;
+}
 /* .hero-content {
   position: relative;
   text-align: center;
@@ -99,5 +103,31 @@
   }
   .hero-content p {
     font-size: 1rem;
+  }
+
+  .heroMorutonLogo{
+    width: /*350px*/15rem;
+    height: /*350px*/15rem;
+  }
+
+  .heroContent{
+    justify-content: space-between;
+  }
+
+  .contentStyleTextMoruton{
+    font-size: 4.5rem;
+    font-weight: bold;
+  }
+
+  .contentStyleTextLaboratory{
+    font-size: 3rem;
+    font-weight: 300;
+    padding-top: 5rem;
+    padding-bottom: 4rem;
+  }
+
+  .contentStyleTextMotto{
+    font-size: 1.25rem;
+    font-weight: bold;
   }
 }

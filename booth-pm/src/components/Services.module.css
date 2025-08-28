@@ -21,7 +21,7 @@
 .servicesContentBoxes{
     display: flex;
     flex-direction: column;
-    gap: 3.5rem;
+    gap: 2rem;
 }
 
 .servicesContentBox{
@@ -38,6 +38,15 @@
 
     gap: 1rem;
     border-radius: 1rem;
+
+    z-index: 1;
+}
+
+.serviceItem {
+  position: relative;
+  display: flex;
+  /* justify-content: center;
+  align-items: center; */
 }
 
 .servicesContentBoxTitle{
@@ -50,7 +59,39 @@
 }
 
 .servicesContentLogo{
-    margin-left: 70px;
-    margin-bottom: -130px;
+    position: absolute;
+    transform: translate(20%, -30%);
     z-index: 2; 
+
+    width : 100px; 
+    height : 100px;
+
+}
+
+@media (max-width: 768px) {
+    .services {
+        padding: 50px;
+        padding-top: 0px;
+        padding-bottom: 0px;
+    }
+
+    .servicesContent{
+        flex-direction: column;
+        gap: 2.5rem;
+    }
+
+    .servicesContentBoxes{
+        gap: 2.5rem;
+    }
+
+    .servicesContentBox{
+        z-index: 1;
+    }
+
+    .servicesContentLogo{
+        z-index: 2;
+        margin-left: 0px;
+        margin-bottom: 0px;
+        transform: translate(40%,-35%);
+    }
 }

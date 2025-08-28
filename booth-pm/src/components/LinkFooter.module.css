@@ -63,3 +63,19 @@
     width: 50%;             /* length */
     background-color: black;
 }
+
+@media (max-width: 768px) {
+    .linkFooterContent{
+        gap: 2rem;
+        flex-direction: column;
+        justify-items: center;
+        align-items: center;
+        text-align: center;
+    }
+
+    .linkFooterIntro, .linkFooterLink, .linkFooterSNS{
+        justify-items: center;
+        align-items: center;
+        text-align: center;
+    }
+}
