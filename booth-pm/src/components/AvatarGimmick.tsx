@@ -3,6 +3,8 @@
 import React, { useEffect, useState } from 'react';
 import styles from './AvatarGimmick.module.css';
 import Link from 'next/link';
+import { FaArrowLeft, FaArrowRight } from "react-icons/fa";
+
 
 const scrollMenu = (amount) => {
   const menu = document.getElementById("avatarGimmickImageList");
@@ -57,10 +59,10 @@ const AvatarGimmick: React.FC = () => {
 
             <div className={styles.contentFooter}>
               <button className={styles.arrowButton} onClick={() => scrollMenu(-500)}>
-                  ◀
+                  <FaArrowLeft/>
               </button>
               <button className={styles.arrowButton} onClick={() => scrollMenu(500)}>
-                  ▶
+                  <FaArrowRight/>
               </button>
           </div>
         </div>

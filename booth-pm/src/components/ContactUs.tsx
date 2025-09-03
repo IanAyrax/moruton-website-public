@@ -21,7 +21,12 @@ const ContactUs: React.FC = () => {
         <div className={styles.contactUsText}>
             制作のご依頼 ご相談はこちらから
         </div>
-        <button className={styles.contactUsButton}>
+        <button className={styles.contactUsButton} 
+          onClick={() =>
+            window.open(`https://discord.com/invite/GHJwmyTcfX`, "_blank")
+          }
+          style={{ cursor: "pointer" }}
+        >
             お問い合わせはこちらへ！
         </button>
       </div>  
