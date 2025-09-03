@@ -1,3 +1,4 @@
+
 import Header from "components/Header";
 import Hero from "components/Hero";
 import About from "components/About";
@@ -16,6 +17,7 @@ import Accordion from "components/Accordion";
 import Reviews from "components/Reviews";
 import Download from "components/Download";
 import LoadingScreen from "components/LoadingScreen";
+import { useEffect, useState } from 'react';
 import Navbar from 'components/Navbar';
 
 export default function Page() {

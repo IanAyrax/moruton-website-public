@@ -1,0 +1,9 @@
+.env
+.DS_Store
+yarn-error.log
+node_modules
+build/
+downloads/
+src/lib/main.ts
+doc/
+lib/

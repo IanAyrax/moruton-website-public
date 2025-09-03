@@ -2,13 +2,7 @@
 
 import React, { useEffect, useState } from 'react';
 import styles from './AvatarGimmick.module.css';
-import Image from 'next/image';
-
-const datas = [
-  '/assets/avatar_gimmick/1.jpg',
-  '/assets/avatar_gimmick/2.jpg',
-  '/assets/avatar_gimmick/3.jpg',
-];
+import Link from 'next/link';
 
 const scrollMenu = (amount) => {
   const menu = document.getElementById("avatarGimmickImageList");
@@ -17,6 +11,20 @@ const scrollMenu = (amount) => {
 
 const AvatarGimmick: React.FC = () => {
   const [currentIndex, setCurrentIndex] = useState(0);
+  const [datas, setDatas] = useState<any[]>([]);
+
+  useEffect(() => {
+      async function fetchProducts() {
+        const res = await fetch('/api/booth/items');
+        const data = await res.json();
+
+        const limitedData = data.items.slice(0, 5);
+        setDatas(limitedData);
+
+        console.log(limitedData);
+      }
+      fetchProducts();
+  }, []);
 
   return (
     <section
@@ -25,17 +33,26 @@ const AvatarGimmick: React.FC = () => {
     >
         <div className={styles.contentHeader}>
             <div className={styles.contentHeaderTitle}>モルラボのアバターギミック</div>
-            <button className={styles.contentHeaderButton}>もっと見る</button>
+            <Link href="https://moruton.booth.pm/">
+              <button className={styles.contentHeaderButton}>もっと見る</button>
+            </Link>
         </div>
         
         <div className={styles.contentBox}>
             <div className={styles.contentBoxImages} id="avatarGimmickImageList">
-                <img src={datas[0]} alt="item1" className={styles.contentBoxImage} />
-                <img src={datas[1]} alt="item2" className={styles.contentBoxImage} />
-                <img src={datas[2]} alt="item3" className={styles.contentBoxImage} />
-                <img src={datas[0]} alt="item4" className={styles.contentBoxImage} />
-                <img src={datas[1]} alt="item5" className={styles.contentBoxImage} />
-                <img src={datas[2]} alt="item6" className={styles.contentBoxImage} />
+                {datas.map((item, index) => (
+                  <img
+                    key={item.productId}
+                    src={item.imageURL}
+                    alt={item.productName}
+                    className={styles.contentBoxImage}
+
+                    onClick={() =>
+                      window.open(`https://moruton.booth.pm/items/${item.productId}`, "_blank")
+                    }
+                    style={{ cursor: "pointer" }}
+                  />
+                ))}
             </div>    
 
             <div className={styles.contentFooter}>

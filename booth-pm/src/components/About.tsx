@@ -5,10 +5,9 @@ import styles from './About.module.css';
 import Image from 'next/image';
 import logo from '../public/assets/MorulabK.png';
 
-
 const About: React.FC = () => {
-  const [currentIndex, setCurrentIndex] = useState(0);
-
+  const [currentIndex, setCurrentIndex] = useState(0);  
+  
   return (
     <section
       className={styles.about}

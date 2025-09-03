@@ -1,0 +1,59 @@
+{
+  "name": "booth-pm-sdk",
+  "version": "2.0.0",
+  "license": "MIT",
+  "main": "./lib/boothSdk.js",
+  "module": "./lib/boothSdk.mjs",
+  "types": "./lib/boothSdk.d.ts",
+  "exports": {
+    ".": {
+      "import": "./lib/boothSdk.mjs",
+      "require": "./lib/boothSdk.js",
+      "types": "./lib/boothSdk.d.ts"
+    }
+  },
+  "files": ["lib"],
+  "scripts": {
+    "dev": "ts-node-dev src/lib/main.ts",
+    "build": "tsup",
+    "test": "jest",
+    "lint-fix": "eslint --fix src/lib/domain/services/**/*.ts"
+  },
+  "keywords": [
+    "booth",
+    "boothsdk",
+    "boothapi",
+    "api",
+    "pixiv",
+    "boothpm",
+    "vroid",
+    "vrm",
+    "search",
+    "autocomplete",
+    "typescript",
+    "vtuber"
+  ],
+  "devDependencies": {
+    "@types/jest": "^29.5.11",
+    "@types/node": "^20.11.6",
+    "@types/tough-cookie": "^4.0.5",
+    "@types/validator": "^13.11.8",
+    "@typescript-eslint/eslint-plugin": "^6.19.1",
+    "@typescript-eslint/parser": "^6.19.1",
+    "eslint": "^8.56.0",
+    "eslint-config-standard-with-typescript": "^43.0.1",
+    "eslint-plugin-import": "^2.29.1",
+    "eslint-plugin-n": "^16.6.2",
+    "eslint-plugin-promise": "^6.1.1",
+    "jest": "^29.7.0",
+    "ts-node-dev": "^2.0.0",
+    "typescript": "^5.3.3",
+    "tsup": "^8.0.2"
+  },
+  "dependencies": {
+    "axios": "^1.6.8",
+    "axios-cookiejar-support": "^5.0.2",
+    "cheerio": "^1.0.0-rc.12",
+    "tough-cookie": "^4.1.4"
+  }
+}
