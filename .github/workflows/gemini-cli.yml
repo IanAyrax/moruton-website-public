@@ -78,7 +78,7 @@ jobs:
             -d "$JSON_PAYLOAD" \
             "https://generativelanguage.googleapis.com/v1beta/models/gemini-1.5-flash-latest:generateContent?key=${{ secrets.GEMINI_API_KEY }}")
 
-          REVIEW_COMMENT=$(echo "$API_RESPONSE" | jq -r \'.candidates[0].content.parts[0].text // "レビューコメントを生成できませんでした。" \')
+          REVIEW_COMMENT=$(echo "$API_RESPONSE" | jq -r '.candidates[0].content.parts[0].text // "レビューコメントを生成できませんでした。"')
 
           echo "review<<EOF" >> $GITHUB_OUTPUT
           echo "$REVIEW_COMMENT" >> $GITHUB_OUTPUT
