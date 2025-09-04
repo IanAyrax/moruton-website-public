@@ -50,7 +50,7 @@ const AvatarGimmick: React.FC = () => {
                     className={styles.contentBoxImage}
 
                     onClick={() =>
-                      window.open(`https://moruton.booth.pm/items/${item.productId}`, "_blank")
+                      window.open(`${item.shopURL}/items/${item.productId}`, "_blank")
                     }
                     style={{ cursor: "pointer" }}
                   />
