@@ -20,7 +20,8 @@ const AvatarGimmick: React.FC = () => {
         const res = await fetch('/api/booth/items');
         const data = await res.json();
 
-        const limitedData = data.items.slice(0, 5);
+        //商品の表示件数
+        const limitedData = data.items.slice(0, 15);
         setDatas(limitedData);
 
         console.log(limitedData);
@@ -50,7 +51,7 @@ const AvatarGimmick: React.FC = () => {
                     className={styles.contentBoxImage}
 
                     onClick={() =>
-                      window.open(`https://moruton.booth.pm/items/${item.productId}`, "_blank")
+                      window.open(`${new URL(item.shopURL).origin}/items/${item.productId}`, "_blank")
                     }
                     style={{ cursor: "pointer" }}
                   />
