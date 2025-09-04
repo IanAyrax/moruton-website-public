@@ -39,7 +39,7 @@ jobs:
         if: steps.get_diff.outputs.diff != ''
         id: gemini_review
         run: |
-          PROMPT="
+          PROMPT_TEMPLATE="
           あなたはプロのソフトウェアエンジニアです。以下のNext.jsプロジェクトのコード変更（diff）について、包括的なレビューを実施してください。
 
           レビューのポイント:
@@ -56,16 +56,18 @@ jobs:
           回答は日本語のMarkdown形式で記述してください。
 
           --- DIFF ---
-          ${{ steps.get_diff.outputs.diff }}
           "
+          DIFF_CONTENT="${{ steps.get_diff.outputs.diff }}"
 
-          JSON_PAYLOAD=$(jq -n --arg prompt "$PROMPT" \
+          JSON_PAYLOAD=$(jq -n \
+            --arg prompt_template "$PROMPT_TEMPLATE" \
+            --arg diff_content "$DIFF_CONTENT" \
             --argjson temp 0.4 \
             --argjson top_k 32 \
             --argjson top_p 1 \
             --argjson max_tokens 4096 \
             '{
-              "contents": [{"parts": [{"text": $prompt}]}],
+              "contents": [{"parts": [{"text": ($prompt_template + $diff_content)}]}],
               "generationConfig": {
                 "temperature": $temp,
                 "topK": $top_k,
