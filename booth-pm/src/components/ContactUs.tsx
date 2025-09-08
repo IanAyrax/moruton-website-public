@@ -23,7 +23,7 @@ const ContactUs: React.FC = () => {
         </div>
         <button className={styles.contactUsButton} 
           onClick={() =>
-            window.open(`https://discord.com/invite/GHJwmyTcfX`, "_blank")
+            window.open(`https://discord.com/invite/GHJwmyTcfXd`, "_blank")
           }
           style={{ cursor: "pointer" }}
         >

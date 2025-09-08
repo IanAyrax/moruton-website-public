@@ -38,6 +38,9 @@ jobs:
       - name: Gemini APIでレビューを生成
         if: steps.get_diff.outputs.diff != ''
         id: gemini_review
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          DIFF_CONTENT: ${{ steps.get_diff.outputs.diff }}
         run: |
           PROMPT_TEMPLATE="
           あなたはプロのソフトウェアエンジニアです。以下のNext.jsプロジェクトのコード変更（diff）について、包括的なレビューを実施してください。
@@ -57,8 +60,8 @@ jobs:
 
           --- DIFF ---
           "
-          DIFF_CONTENT="${{ steps.get_diff.outputs.diff }}"
 
+          # ヒアドキュメントを使ってjqにJSONを渡す
           JSON_PAYLOAD=$(jq -n \
             --arg prompt_template "$PROMPT_TEMPLATE" \
             --arg diff_content "$DIFF_CONTENT" \
@@ -66,7 +69,8 @@ jobs:
             --argjson top_k 32 \
             --argjson top_p 1 \
             --argjson max_tokens 4096 \
-            '{
+            '
+            {
               "contents": [{"parts": [{"text": ($prompt_template + $diff_content)}]}],
               "generationConfig": {
                 "temperature": $temp,
@@ -74,7 +78,9 @@ jobs:
                 "topP": $top_p,
                 "maxOutputTokens": $max_tokens
               }
-            }')
+            }
+            '
+          )
 
           API_RESPONSE=$(curl -s -H "Content-Type: application/json" \
             -d "$JSON_PAYLOAD" \
@@ -85,8 +91,6 @@ jobs:
           echo "review<<EOF" >> $GITHUB_OUTPUT
           echo "$REVIEW_COMMENT" >> $GITHUB_OUTPUT
           echo "EOF" >> $GITHUB_OUTPUT
-        env:
-          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
 
       - name: Pull Requestにレビューコメントを投稿
         if: steps.gemini_review.outputs.review != ''
