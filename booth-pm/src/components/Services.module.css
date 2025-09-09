@@ -151,6 +151,26 @@
 .receipt{
     overflow-y: auto;
     max-height: 35rem;
+    padding-right: 20px;
+}
+
+.receipt::-webkit-scrollbar {
+  width: 8px;
+}
+
+.receipt::-webkit-scrollbar-track {
+  background: #f0f0f0;
+  border-radius: 8px;
+}
+
+.receipt::-webkit-scrollbar-thumb {
+  background-color: #888;
+  border-radius: 8px;
+  border: 2px solid #f0f0f0;
+}
+
+.receipt::-webkit-scrollbar-thumb:hover {
+  background-color: #555;
 }
 
 .receiptTitle{
@@ -164,6 +184,17 @@
     background-color: rgb(249 250 251/var(--tw-bg-opacity,1));
     color: rgb(55, 52, 52);
     border-radius: 1rem;
+}
+
+.verticalLine{
+    margin-top: 5px;
+    height: 1px;                /* thickness */
+    width: 100%;
+    
+    display: flex;
+    align-items: center;     
+    justify-items: center;        /* length */
+    background-color: lightgray;
 }
 
 .receiptFooter{

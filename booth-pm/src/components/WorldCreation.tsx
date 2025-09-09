@@ -5,19 +5,52 @@ import styles from './WorldCreation.module.css';
 import Image from 'next/image';
 import { FaArrowLeft, FaArrowRight } from "react-icons/fa";
 
-const datas = [
-  '/assets/world_creation/1.png',
-  '/assets/world_creation/2.png',
-  '/assets/world_creation/3.png',
-];
-
-const scrollMenu = (amount) => {
-  const menu = document.getElementById("worldCreationImageList");
-  menu.scrollBy({ left: amount, behavior: "smooth" });
-};
-
 const WorldCreation: React.FC = () => {
   const [currentIndex, setCurrentIndex] = useState(0);
+
+  const datas = [
+    {
+      title : 'Cozy Workspace',
+      description : '「居心地の良い作業場所」 誰かを待つ間の作業場所や待ち合わせ場所に使ってください。',
+      dir : '/assets/world_creation/1.png',
+      href : 'https://vrchat.com/home/world/wrld_9f0e09fd-8b1e-4e47-8365-8291ba494607',
+    },
+    {
+      title : 'VRCくりえいてぃ部室',
+      description : 'クリエイター向けのグループインスタンス。画面共有機能やアバター展示機能があります。',
+      dir : '/assets/world_creation/2.png',
+      href : 'https://vrchat.com/home/world/wrld_d7c43620-a581-4965-ab8a-323a03d3a968',
+    },
+    {
+      title : 'よふかしと海-Midnight＆sea-',
+      description : '初のフルスクラッチワールド',
+      dir : '/assets/world_creation/3.png',
+      href : 'https://vrchat.com/home/world/wrld_ffee5aac-3f94-4760-a5bb-7d8f5b608433',
+    },
+    {
+      title : 'ConfessionSummer2024',
+      description : 'とあるRPイベントの期間限定ワールドです。',
+      dir : '/assets/world_creation/4.png',
+      href : 'https://vrchat.com/home/world/wrld_77bc4b9c-0997-4936-b446-1a8a3f2e38f0',
+    },
+    {
+      title : 'Club Mirage',
+      description : '月一回不定期で行われるイベント、ClubMirageのワールドを製作しました。 見どころはキャストさんの全身を見れる円形のガラス張りのバーカウンターです。',
+      dir : '/assets/world_creation/5.png',
+      href : 'https://x.com/Mirage20249',
+    },
+    {
+      title : "Nekoto's Chill home",
+      description : 'Vtuber音琴ソラさんのホームワールドです',
+      dir : '/assets/world_creation/6.png',
+      href : 'https://vrchat.com/home/world/wrld_d7b7880e-3e16-4629-bdd1-7426420a0037',
+    },
+  ];
+
+  const scrollMenu = (amount) => {
+    const menu = document.getElementById("worldCreationImageList");
+    menu.scrollBy({ left: amount, behavior: "smooth" });
+  };
 
   return (
     <section
@@ -26,66 +59,30 @@ const WorldCreation: React.FC = () => {
     >
         <div className={styles.contentHeader}>
             <div className={styles.contentHeaderTitle}>モルラボのワールド</div>
-            <button className={styles.contentHeaderButton}>もっと見る</button>
+            {/* <button className={styles.contentHeaderButton}>もっと見る</button> */}
         </div>
         
         <div className={styles.contentBox}>
             <div className={styles.contentBoxImages} id="worldCreationImageList">
-                <div className={styles.contentBoxCard}>
-                  <img src={datas[0]} alt="item1" className={styles.contentBoxImage} />
-                  <div className={styles.contentBoxCardText}>
-                    <div className={styles.contentBoxCardTitle}>
-                      Cozy Workspace
-                    </div>
-                    <div className={styles.contentBoxCardContent}>
-                      「居心地の良い作業場所」 誰かを待つ間の作業場所や待ち合わせ場所に使ってください。
-                    </div>
-                  </div>
-                </div>
-                <div className={styles.contentBoxCard}>
-                  <img src={datas[1]} alt="item1" className={styles.contentBoxImage} />
-                  <div className={styles.contentBoxCardText}>
-                    <div className={styles.contentBoxCardTitle}>
-                      VRCくりえいてぃ部室
-                    </div>
-                    <div className={styles.contentBoxCardContent}>
-                      クリエイター向けのグループインスタンス。画面共有機能やアバター展示機能があります。
+                {datas.map((oIndex, qIndex) =>
+                  <div 
+                    className={styles.contentBoxCard} 
+                    onClick={() =>
+                      window.open(`${datas[qIndex].href}`, "_blank")
+                    }
+                    style={{ cursor: "pointer" }}
+                  >
+                    <img src={datas[qIndex].dir} alt="item1" className={styles.contentBoxImage} />
+                    <div className={styles.contentBoxCardText}>
+                      <div className={styles.contentBoxCardTitle}>
+                        {datas[qIndex].title}
+                      </div>
+                      <div className={styles.contentBoxCardContent}>
+                        {datas[qIndex].description}
+                      </div>
                     </div>
                   </div>
-                </div>
-                <div className={styles.contentBoxCard}>
-                  <img src={datas[2]} alt="item1" className={styles.contentBoxImage} />
-                  <div className={styles.contentBoxCardText}>
-                    <div className={styles.contentBoxCardTitle}>
-                      よふかしと海-Midnight＆sea-
-                    </div>
-                    <div className={styles.contentBoxCardContent}>
-                      初のフルスクラッチワールド
-                    </div>
-                  </div>
-                </div>
-                <div className={styles.contentBoxCard}>
-                  <img src={datas[0]} alt="item1" className={styles.contentBoxImage} />
-                  <div className={styles.contentBoxCardText}>
-                    <div className={styles.contentBoxCardTitle}>
-                      Cozy Workspace
-                    </div>
-                    <div className={styles.contentBoxCardContent}>
-                      「居心地の良い作業場所」 誰かを待つ間の作業場所や待ち合わせ場所に使ってください。
-                    </div>
-                  </div>
-                </div>
-                <div className={styles.contentBoxCard}>
-                  <img src={datas[0]} alt="item1" className={styles.contentBoxImage} />
-                  <div className={styles.contentBoxCardText}>
-                    <div className={styles.contentBoxCardTitle}>
-                      Cozy Workspace
-                    </div>
-                    <div className={styles.contentBoxCardContent}>
-                      「居心地の良い作業場所」 誰かを待つ間の作業場所や待ち合わせ場所に使ってください。
-                    </div>
-                  </div>
-                </div>  
+                )}
             </div>    
 
             <div className={styles.contentFooter}>

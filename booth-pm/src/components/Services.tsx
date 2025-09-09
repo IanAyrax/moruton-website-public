@@ -83,6 +83,12 @@
       setCurrentQuestionsIndex(qIndex - 1);
     };
 
+    const handleRetry = () => {
+      setShowReceipt(false);
+      setAnswers(Array(questions.length).fill(null));
+      setCurrentQuestionsIndex(0);
+    };
+
     return (
       <section
         className={styles.services}
@@ -206,20 +212,22 @@
                       ).toLocaleString()}
                     </div>
                     <div className={styles.receiptTitle} style={{"font-size" : "1rem"}}>+ 小規模ワールドの保守点検は行っていません</div>
+                    <br/>
                     <div className={styles.receiptReminder}>
                       お見積もり金額に含まれるもの：
                       <br/>• 基本制作費
                       <br/>• 選択されたオプション機能
                       <br/>※この金額は概算です。詳細は個別相談となります。
                     </div>
-                    <div>
+                    <br/>
+                    <div style={{"display" : "flex", "flex-direction" : "column","gap" : "0.5rem"}}>
                       <div style={{"font-weight": "bold", "font-size" : "1.5rem"}}>
                         選択内容  
                       </div>
-                      
-                      <ul>
+                      <ul style={{"display" : "flex", "flex-direction" : "column","gap" : "0.5rem"}}>
                         {answers.map((oIndex, qIndex) =>
                           oIndex !== null ? (
+                          <div>
                             <li key={qIndex} style={{"display" : "flex", "justify-content" : "space-between"}}>
                               <div style={{"display" : "flex", "flex-direction" : "column"}}>
                                 <strong>{questions[qIndex].question}:</strong>{" "}
@@ -229,13 +237,22 @@
                                 - ¥ {questions[qIndex].optionsPrice[oIndex].toLocaleString()}
                               </div>
                             </li>
+                            <div className={styles.verticalLine}></div>
+                          </div>
                           ) : null
                         )}
                       </ul>
                     </div>
+                    <br/>
                     <div className={styles.receiptFooter}>
-                      <button className={styles.servicesContentBoxButton}>もう一度見積もりを作成</button>
-                      <button className={styles.servicesContentBoxButton}>お問い合わせはこちら（discord）</button>
+                      <button className={styles.servicesContentBoxButton}
+                        onClick={() => handleRetry()}
+                      >もう一度見積もりを作成</button>
+                      <button className={styles.servicesContentBoxButton}
+                        onClick={() =>
+                          window.open(`https://discord.com/invite/GHJwmyTcfXd`, "_blank")
+                        }
+                      >お問い合わせはこちら（discord）</button>
                     </div>
                   </div>
                 )}
