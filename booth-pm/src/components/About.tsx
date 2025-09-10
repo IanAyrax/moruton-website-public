@@ -13,7 +13,7 @@ const About: React.FC = () => {
       className={styles.about}
     >
         <div className={styles.aboutBox}>
-            <div className={styles.aboutTitle}>モルラボのアバターギミック</div>
+            <div className={styles.aboutTitle}>もるらぼのアバターギミック</div>
             <div className={styles.aboutText}>
                 <p>VRCのアバターギミックが主です。</p>
                 <p>コンセプトは「NewUserでも3ステップで導入出来る！」となっております。</p>

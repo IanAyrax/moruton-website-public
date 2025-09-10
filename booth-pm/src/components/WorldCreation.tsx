@@ -58,7 +58,7 @@ const WorldCreation: React.FC = () => {
       id="world"
     >
         <div className={styles.contentHeader}>
-            <div className={styles.contentHeaderTitle}>モルラボのワールド</div>
+            <div className={styles.contentHeaderTitle}>もるとんのワールド</div>
             {/* <button className={styles.contentHeaderButton}>もっと見る</button> */}
         </div>
         

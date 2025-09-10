@@ -35,7 +35,7 @@ const AvatarGimmick: React.FC = () => {
       id="avatar"
     >
         <div className={styles.contentHeader}>
-            <div className={styles.contentHeaderTitle}>モルラボのアバターギミック</div>
+            <div className={styles.contentHeaderTitle}>もるらぼのアバターギミック</div>
             <Link href="https://moruton.booth.pm/">
               <button className={styles.contentHeaderButton}>もっと見る</button>
             </Link>

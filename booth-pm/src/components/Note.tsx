@@ -35,7 +35,7 @@ const Note: React.FC = () => {
       id="avatar"
     >
         <div className={styles.contentHeader}>
-            <div className={styles.contentHeaderTitle}>モルラボの記事</div>
+            <div className={styles.contentHeaderTitle}>もるらぼの記事</div>
             <Link href="https://note.com/mortonlaboratory">
               <button className={styles.contentHeaderButton}>もっと見る</button>
             </Link>

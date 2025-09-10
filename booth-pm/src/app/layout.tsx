@@ -3,8 +3,8 @@ import { ThemeProvider } from "next-themes";
 import "styles/globals.css";
 
 export const metadata: Metadata = {
-  title: "モルラボ - Moruton Laboratory",
-  description: "モルラボ - Moruton Laboratory",
+  title: "もるらぼ - Moruton Laboratory",
+  description: "もるらぼ - Moruton Laboratory",
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
