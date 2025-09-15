@@ -4,6 +4,6 @@ yarn-error.log
 node_modules
 build/
 downloads/
-src/lib/main.ts
-doc/
-lib/
+# src/lib/main.ts
+# doc/
+# lib/
