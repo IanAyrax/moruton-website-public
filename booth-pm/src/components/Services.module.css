@@ -179,11 +179,50 @@
     text-align: center;
 }
 
+.receiptTitle2{
+    font-weight: bold;
+    font-size : 1.5rem;
+    text-align: center;
+}
+
+.receiptTitle3{
+    font-weight: bold;
+    font-size : 1rem;
+    text-align: center;
+}
+
 .receiptReminder{
     padding: 10px;
     background-color: rgb(249 250 251/var(--tw-bg-opacity,1));
     color: rgb(55, 52, 52);
     border-radius: 1rem;
+}
+
+.receiptBody{
+    display : "flex";
+    flex-direction : "column";
+    gap : 0.5rem;
+}
+
+.receiptBodyTitle{
+    font-weight : "bold"; 
+    font-size : 1.5rem;
+}
+
+.receiptBodyForms{
+    display : "flex"; 
+    flex-direction : "column";
+    gap : 0.5rem;
+}
+
+.receiptBodyForm{
+    display : "flex"; 
+    justify-content : "space-between";
+}
+
+.receiptBodyFormContent{
+    display : "flex"; 
+    flex-direction : "column";
 }
 
 .verticalLine{

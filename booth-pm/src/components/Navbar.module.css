@@ -154,6 +154,10 @@
   pointer-events: auto;
 }
 
+.languageMobile{
+  padding-top : 10%;
+}
+
 /* Responsive behavior */
 @media (max-width: 768px) {
   .navbar {

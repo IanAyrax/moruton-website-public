@@ -203,7 +203,7 @@
                 ) : (
                   <div className={styles.receipt}>
                     <div className={styles.receiptTitle}>見積もり結果</div>
-                    <div className={styles.receiptTitle} style={{"font-size" : "1.5rem"}}>概算お見積もり金額</div>
+                    <div className={styles.receiptTitle2}>概算お見積もり金額</div>
                     <div className={styles.receiptTitle}>
                       ¥{answers.reduce(
                         (sum, oIndex, qIndex) =>
@@ -211,7 +211,7 @@
                         0
                       ).toLocaleString()}
                     </div>
-                    <div className={styles.receiptTitle} style={{"font-size" : "1rem"}}>+ 小規模ワールドの保守点検は行っていません</div>
+                    <div className={styles.receiptTitle3} >+ 小規模ワールドの保守点検は行っていません</div>
                     <br/>
                     <div className={styles.receiptReminder}>
                       お見積もり金額に含まれるもの：
@@ -220,16 +220,16 @@
                       <br/>※この金額は概算です。詳細は個別相談となります。
                     </div>
                     <br/>
-                    <div style={{"display" : "flex", "flex-direction" : "column","gap" : "0.5rem"}}>
-                      <div style={{"font-weight": "bold", "font-size" : "1.5rem"}}>
+                    <div className={styles.receiptBody}>
+                      <div className={styles.receiptBodyTitle}>
                         選択内容  
                       </div>
-                      <ul style={{"display" : "flex", "flex-direction" : "column","gap" : "0.5rem"}}>
+                      <ul className={styles.receiptBodyForms}>
                         {answers.map((oIndex, qIndex) =>
                           oIndex !== null ? (
                           <div>
-                            <li key={qIndex} style={{"display" : "flex", "justify-content" : "space-between"}}>
-                              <div style={{"display" : "flex", "flex-direction" : "column"}}>
+                            <li key={qIndex} className={styles.receiptBodyForm}>
+                              <div className={styles.receiptBodyFormContent}>
                                 <strong>{questions[qIndex].question}:</strong>{" "}
                                 {questions[qIndex].optionsTitle[oIndex]}
                               </div>

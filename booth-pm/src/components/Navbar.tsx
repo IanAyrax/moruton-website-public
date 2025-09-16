@@ -92,7 +92,7 @@ export default function Navbar() {
           <Link href="#contactus" scroll={true}>お問い合わせ</Link>
         </div>
         
-        <div style={{"padding-top" : "20%"}}>
+        <div className={styles.languageMobile}>
           <LagguageToggle 
             activeLang={activeLang}
             setActiveLang={setActiveLang}/>
