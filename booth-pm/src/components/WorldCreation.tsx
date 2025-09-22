@@ -83,6 +83,12 @@ const WorldCreation: React.FC = () => {
                     </div>
                   </div>
                 )}
+                <div
+                  className={`${styles.contentBoxCard} ${styles.seeMoreCard}`}
+                  onClick={() => window.open('https://moruton.booth.pm/', '_blank')}
+                >
+                  <div className={styles.seeMoreText}>もっと見る</div>
+                </div>
             </div>    
 
             <div className={styles.contentFooter}>

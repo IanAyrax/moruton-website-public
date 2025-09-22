@@ -36,9 +36,9 @@ const Note: React.FC = () => {
     >
         <div className={styles.contentHeader}>
             <div className={styles.contentHeaderTitle}>もるらぼの記事</div>
-            <Link href="https://note.com/mortonlaboratory">
+            {/* <Link href="https://note.com/mortonlaboratory">
               <button className={styles.contentHeaderButton}>もっと見る</button>
-            </Link>
+            </Link> */}
         </div>
         
         <div className={styles.contentBox}>
@@ -68,6 +68,13 @@ const Note: React.FC = () => {
                     <div className={styles.articleBody}>{item.body}</div>    
                   </div>
                 ))}
+
+                <div
+                  className={`${styles.articleCard} ${styles.seeMoreCard}`}
+                  onClick={() => window.open('https://moruton.booth.pm/', '_blank')}
+                >
+                  <div className={styles.seeMoreText}>もっと見る</div>
+                </div>
             </div>}
 
             <div className={styles.contentFooter}>

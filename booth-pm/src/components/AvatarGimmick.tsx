@@ -36,9 +36,9 @@ const AvatarGimmick: React.FC = () => {
     >
         <div className={styles.contentHeader}>
             <div className={styles.contentHeaderTitle}>もるらぼのアバターギミック</div>
-            <Link href="https://moruton.booth.pm/">
+            {/* <Link href="https://moruton.booth.pm/">
               <button className={styles.contentHeaderButton}>もっと見る</button>
-            </Link>
+            </Link> */}
         </div>
         
         <div className={styles.contentBox}>
@@ -56,6 +56,13 @@ const AvatarGimmick: React.FC = () => {
                     style={{ cursor: "pointer" }}
                   />
                 ))}
+
+                <div
+                  className={`${styles.contentBoxImage} ${styles.seeMoreCard}`}
+                  onClick={() => window.open('https://moruton.booth.pm/', '_blank')}
+                >
+                  <div className={styles.seeMoreText}>もっと見る</div>
+                </div>
             </div>    
 
             <div className={styles.contentFooter}>

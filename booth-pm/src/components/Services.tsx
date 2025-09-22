@@ -94,7 +94,7 @@
         className={styles.services}
       >
             <div className={styles.servicesTitle}>
-                サービス
+                提供サービス
             </div>
             <div className={styles.servicesContent}>
               <div className={styles.servicesContentBoxes}>

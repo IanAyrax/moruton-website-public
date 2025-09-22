@@ -38,6 +38,7 @@ export default function LanguageToggle({ activeLang, setActiveLang }) {
         type="button"
         onClick={() => setActiveLang("EN")}
         className={activeLang === "EN" ? styles.active : styles.inactive}
+        disabled
       >
         EN
       </button>
