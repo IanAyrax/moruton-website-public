@@ -1,7 +1,7 @@
 'use client';
 
 import React, { useEffect, useState } from 'react';
-import styles from './AvatarGimmick.module.css';
+import styles from './BoothShowcase.module.css';
 import Link from 'next/link';
 import { FaArrowLeft, FaArrowRight } from "react-icons/fa";
 
@@ -48,6 +48,12 @@ const BoothShowcase: React.FC<BoothShowcaseProps> = ({ title, link, datas, id = 
                     style={{ cursor: "pointer" }}
                   />
                 ))}
+                <div
+                  className={`${styles.contentBoxImage} ${styles.seeMoreCard}`}
+                  onClick={() => window.open(link, '_blank')}
+                >
+                  <div className={styles.seeMoreText}>もっと見る</div>
+                </div>
             </div>    
 
             <div className={styles.contentFooter}>

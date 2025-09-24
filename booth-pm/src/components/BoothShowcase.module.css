@@ -67,6 +67,29 @@
     flex-shrink: 0;  
 }
 
+.seeMoreCard {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+
+  width: 350px;
+  height: 350px;
+  background-color: #f5f5f5;
+  border: 1px solid #ddd;
+  font-weight: bold;
+  font-size: 1rem;
+}
+
+.seeMoreCard:hover {
+  background-color: #e45250;
+  color: #fff;
+}
+
+.seeMoreText{
+    font-size: 2rem;
+}
+
 .contentFooter{
     padding-bottom: 2rem;
 
