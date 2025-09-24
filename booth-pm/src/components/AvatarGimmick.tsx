@@ -24,7 +24,7 @@ const AvatarGimmick: React.FC = () => {
         const limitedData = data.items.slice(0, 15);
         setDatas(limitedData);
 
-        console.log(limitedData);
+        console.log(data);
       }
       fetchProducts();
   }, []);
