@@ -15,7 +15,13 @@ const scrollMenu = (amount) => {
 const GimmickSections: React.FC = () => {
   //const [currentIndex, setCurrentIndex] = useState(0);
   const [avatarGimmickDatas, setAvatarGimmickDatas] = useState<any[]>([]);
+  const [avatarGimmickShopName, setAvatarGimmickShopName] = useState<any>();
+  const [avatarGimmickShopLink, setAvatarGimmickShopLink] = useState<any>();
+
   const [worldGimmickDatas, setWorldGimmickDatas] = useState<any[]>([]);
+  const [worldGimmickShopName, setWorldGimmickShopName] = useState<any>();
+  const [worldGimmickShopLink, setWorldGimmickShopLink] = useState<any>();
+
   const [otherGimmickDatas, setOtherGimmickDatas] = useState<any[]>([]);
   
   useEffect(() => {
@@ -26,9 +32,21 @@ const GimmickSections: React.FC = () => {
 
         const avatarGimmick = items.filter((item: any) => item.productBrand == 'moruton');
         setAvatarGimmickDatas(avatarGimmick);
+        
+        console.log(avatarGimmick.length)
+        if(avatarGimmick.length > 0) {
+          setAvatarGimmickShopName(avatarGimmick[0].shopName);
+          setAvatarGimmickShopLink(avatarGimmick[0].shopURL);
+        }
 
         const worldGimmick = items.filter((item: any) => item.productBrand?.includes('moruton-world'));
         setWorldGimmickDatas(worldGimmick);
+        
+         console.log(worldGimmick.length)
+        if(worldGimmick.size > 0) {
+          setWorldGimmickShopName(worldGimmick[0].shopName);
+          setWorldGimmickShopLink(worldGimmick[0].shopURL);
+        }
 
         const others = items.filter(
             (item: any) =>
@@ -39,8 +57,8 @@ const GimmickSections: React.FC = () => {
         // const limitedData = data.items.slice(0, 15);
         // setDatas(limitedData);
 
-        // console.log(avatarGimmick);
-        // console.log(worldGimmick);
+        //console.log(avatarGimmick);
+        console.log(worldGimmick);
       }
       fetchProducts();
   }, []);
@@ -48,14 +66,14 @@ const GimmickSections: React.FC = () => {
   return (
     <div>
         <BoothShowcase 
-            title = "もるらぼのアバターギミック" 
-            link = "https://moruton.booth.pm/" 
+            title = "もるラボ~Moruton Laboratory~ アバターギミック"
+            link = {avatarGimmickShopLink}
             datas ={avatarGimmickDatas} 
             id = "avatarGimmickList"
         />
         <BoothShowcase 
-            title = "もるらぼのワールドギミック" 
-            link = "https://moruton-world.booth.pm/" 
+            title = "もるラボ~Moruton Laboratory~ ワールドギミック"
+            link = {worldGimmickShopLink} 
             datas ={worldGimmickDatas} 
             id = "worldGimmickList"
         />

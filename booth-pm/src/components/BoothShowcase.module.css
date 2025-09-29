@@ -11,7 +11,7 @@
 .contentHeader{
     display: flex;
     align-items: center;
-    justify-content: space-between;
+    justify-content: center;
     padding-right: 100px;
     padding-left: 100px;
 }
