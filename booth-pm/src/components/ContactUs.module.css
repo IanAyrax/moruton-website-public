@@ -2,6 +2,8 @@
     color: #E45250;
     padding-top: 100px;
     padding-bottom: 50px;
+
+    max-width: 100%; 
 }
 
 .contactUsBox{

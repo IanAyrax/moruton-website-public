@@ -33,7 +33,6 @@ const GimmickSections: React.FC = () => {
         const avatarGimmick = items.filter((item: any) => item.productBrand == 'moruton');
         setAvatarGimmickDatas(avatarGimmick);
         
-        console.log(avatarGimmick.length)
         if(avatarGimmick.length > 0) {
           setAvatarGimmickShopName(avatarGimmick[0].shopName);
           setAvatarGimmickShopLink(avatarGimmick[0].shopURL);
@@ -42,8 +41,7 @@ const GimmickSections: React.FC = () => {
         const worldGimmick = items.filter((item: any) => item.productBrand?.includes('moruton-world'));
         setWorldGimmickDatas(worldGimmick);
         
-         console.log(worldGimmick.length)
-        if(worldGimmick.size > 0) {
+        if(worldGimmick.length > 0) {
           setWorldGimmickShopName(worldGimmick[0].shopName);
           setWorldGimmickShopLink(worldGimmick[0].shopURL);
         }
@@ -66,13 +64,13 @@ const GimmickSections: React.FC = () => {
   return (
     <div>
         <BoothShowcase 
-            title = "もるラボ~Moruton Laboratory~ アバターギミック"
+            title = {avatarGimmickShopName}
             link = {avatarGimmickShopLink}
             datas ={avatarGimmickDatas} 
             id = "avatarGimmickList"
         />
         <BoothShowcase 
-            title = "もるラボ~Moruton Laboratory~ ワールドギミック"
+            title = {worldGimmickShopName}
             link = {worldGimmickShopLink} 
             datas ={worldGimmickDatas} 
             id = "worldGimmickList"

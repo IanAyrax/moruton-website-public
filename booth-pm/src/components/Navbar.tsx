@@ -32,7 +32,7 @@ export default function Navbar() {
       <div className={styles.inner}>
         <div className={styles.logo}>
           <Link href="/">
-            <Image src={logo} alt="Logo" width={90} height={90} />
+            <Image src={logo} alt="Logo" className={styles.logoSize} />
             <div className={styles.logoText}>
               <div className={styles.brandName}>Moruton</div>
               <div className={styles.subName}>Laboratory</div>

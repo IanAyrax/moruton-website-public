@@ -22,6 +22,8 @@
   /* padding: 0.8rem 2rem; */
   z-index: 9999;
   transition: transform 0.3s ease, opacity 0.3s ease;
+
+  justify-content: center;
 }
 
 .show {
@@ -35,7 +37,9 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  max-width: 1200px;
+  max-width: 90%;
+  width: 90%;
+
   margin: 0 auto;
   padding: 1.2rem 2rem;
   position: relative;
@@ -48,6 +52,15 @@
   font-weight: bold;
   text-decoration: none;
   color: black;
+
+  display: flex;
+  justify-items: center;
+  align-items: center;
+}
+
+.logoSize{
+  width: 15%;
+  height: 15%;
 }
 
 .logoText{
@@ -79,6 +92,8 @@
   align-items: center;
   gap: 2rem;
   color: #000;
+
+  max-width: 90vw;
 }
 
 .centerNav a {
@@ -162,7 +177,7 @@
 @media (max-width: 768px) {
   .navbar {
     width: 100%;
-    max-width: 95vw; /* prevent overflow */
+    max-width: 95vw; /* prevent overflow */ 
     box-sizing: border-box;
   }
   
